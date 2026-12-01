@@ -35,8 +35,10 @@ on:
     types: [created, edited]
   pull_request_review:
     types: [submitted]
-  pull_request_review_thread:
-    types: [resolved, unresolved]
+  # No pull_request_review_thread trigger: GitHub Actions doesn't support it
+  # (a webhook-only event), and listing it invalidates this whole file. A
+  # resolved thread needs no run of its own: CodeRabbit approves only once
+  # none of its threads is open, and that approval is a pull_request_review.
 
 # One decision at a time per PR — and never lose the run the PR can see.
 #
@@ -92,8 +94,7 @@ jobs:
        github.event.check_run.name != 'Automerge on green') ||
       (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
        contains(github.event.comment.body, 'verified: verify-cli')) ||
-      github.event_name == 'pull_request_review' ||
-      github.event_name == 'pull_request_review_thread'
+      github.event_name == 'pull_request_review'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

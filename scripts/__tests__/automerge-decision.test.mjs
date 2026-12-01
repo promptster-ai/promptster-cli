@@ -361,8 +361,9 @@ test("the automerge workflow runs main's copy of the script, not the PR's", asyn
     /github\.event\.check_run\.name != 'Automerge on green'/,
     'must ignore its own check_run or it retriggers forever',
   );
-  assert.match(wf, /pull_request_review_thread:/, 'resolving a thread must re-run the decision');
-  assert.match(wf, /github\.event_name == 'pull_request_review_thread'/);
+  assert.match(wf, /^  pull_request_review:\n    types: \[submitted\]/m, 'CodeRabbit approving must re-run the decision');
+  // Not a GitHub Actions trigger: listing it makes the whole workflow invalid.
+  assert.doesNotMatch(wf, /^  pull_request_review_thread:/m);
   assert.match(wf, /issue_comment:/, 'must retry after an attestation is posted');
 
   // The PR-visible run is the pull_request_target one (the others execute

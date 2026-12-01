@@ -1,0 +1,5 @@
+# Merge policy lives in branch protection (a CodeRabbit approval) and these paths.
+# A bot's approval doesn't count for them, so they need the owner.
+/.github/ @pa-arth
+/greptile.json @pa-arth
+/.coderabbit.yaml @pa-arth
